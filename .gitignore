@@ -14,9 +14,14 @@ CMakeCache.txt
 cmake_install.cmake
 Makefile
 
-# IDEs (JetBrains / VS Code)
+out/
+CMakeUserPresets.json
+
+# IDEs (JetBrains / VS Code / Visual Studio)
 .idea/
 .vscode/
+.vs/
+*.user
 *.swp
 *.swo
 

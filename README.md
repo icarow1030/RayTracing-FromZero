@@ -1,5 +1,7 @@
 # C++ Path Tracer
 
+[![CI](https://github.com/icarow1030/RayTracing-FromZero/actions/workflows/ci.yml/badge.svg)](https://github.com/icarow1030/RayTracing-FromZero/actions/workflows/ci.yml)
+
 A physically-based ray tracer built from scratch in standard C++. 
 
 This project is a CPU-based rendering engine that simulates the physical behavior of light, including accurate reflections, refractions, and depth of field. It was developed without the use of external graphical APIs (like OpenGL or DirectX), relying entirely on custom vector mathematics and ray-geometry intersection algorithms.
@@ -69,46 +71,44 @@ world.add(std::make_shared<sphere>(point3( 1.0, 1.0, -2.0), 1.0, mat_metal));
 
 ## How to Build and Run
 
-This project uses **CMake** for its build system. 
+This project uses **CMake** (3.28+) with **CMake presets** and the **Ninja** generator. Three presets are available:
 
-### Windows
-For Windows users, a batch script is provided to automate the build and execution process. Simply double-click the `run.bat` file in the root directory, or run it via terminal:
+| Preset | Use it to |
+|---|---|
+| `debug` | Step through the code in a debugger (no optimization) |
+| `release` | Render images and measure render time |
+| `relwithdebinfo` | Profile (optimized, with debug symbols) |
+
+Each preset builds into its own folder (`build/<preset>/`), so switching between them does not rebuild everything.
+
+### Windows (Visual Studio)
+Install Visual Studio 2022 with the **Desktop development with C++** workload (it includes MSVC, CMake and Ninja).
+
+* **In the IDE:** use *File > Open > Folder* on the repository root and pick a preset from the configuration dropdown.
+* **From a terminal or by double-clicking:** run `run.bat`, optionally passing a preset (default: `release`). It loads the Visual Studio environment if needed, builds, creates `images/` and runs the renderer.
 ```cmd
-.\run.bat
-```
-
-*Note: The `run.bat` script executes the following steps:*
-```bat
-@echo off
-set EXE_PATH="build\Debug\RayTracing1.exe"
-
-echo [1/3] Configuring CMake...
-cmake -B build
-
-echo [2/3] Building the project...
-cmake --build build
-
-if %ERRORLEVEL% EQU 0 (
-    echo [3/3] Running the engine...
-    echo.
-    %EXE_PATH%
-) else (
-    echo.
-    echo Error: Build failed. The executable will not start.
-)
-
-pause
+.
+un.bat
+.
+un.bat debug
 ```
 
 ### Manual Build (Cross-Platform)
-If you are on Linux, macOS, or prefer to build manually via terminal, ensure you have CMake installed and run the following commands from the root directory:
+On Linux or macOS (or a Visual Studio developer prompt on Windows), with CMake and Ninja installed, run from the repository root:
 ```bash
-# 1. Configure the project
-cmake -B build
+cmake --preset release
+cmake --build --preset release
+mkdir -p images
+./build/release/RayTracing1
+```
 
-# 2. Build the executable
-cmake --build build
+The rendered image is saved to `images/output.png`.
 
-# 3. Run the engine (the path might vary slightly depending on your OS/Compiler)
-./build/Debug/RayTracing1
+## Project Layout
+
+```
+include/        Renderer headers
+src/            Entry point (scene setup)
+third_party/    External code (stb_image_write), not original work
+.github/        CI workflow and Dependabot configuration
 ```
