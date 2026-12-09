@@ -1,0 +1,10 @@
+# Close to the style already used in the code. Not enforced in CI yet.
+BasedOnStyle: LLVM
+IndentWidth: 4
+AccessModifierOffset: -4
+ColumnLimit: 120
+PointerAlignment: Left
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: WithoutElse
+# Include order matters (STB_IMAGE_WRITE_IMPLEMENTATION must come first in main.cpp).
+SortIncludes: Never

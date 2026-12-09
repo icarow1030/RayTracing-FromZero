@@ -1,5 +1,5 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
-#include "../include/stb_image_write.h"
+#include <stb_image_write.h>
 #include "../include/hittable_list.h"
 #include "../include/sphere.h"
 #include "../include/camera.h"
