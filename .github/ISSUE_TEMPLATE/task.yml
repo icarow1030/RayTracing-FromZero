@@ -1,0 +1,43 @@
+name: Task
+description: Something to build or improve (feature, refactor, cleanup, docs, infra).
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Feature
+        - Refactor / cleanup
+        - Docs
+        - Infra / CI
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should exist or change when this is done.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Context. What this unlocks or which problem it solves.
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Checklist to know the task is finished.
+      value: |
+        - [ ]
+
+  - type: textarea
+    id: study
+    attributes:
+      label: To study
+      description: Concepts to learn along the way (math, physics, C++, CUDA...).

@@ -1,0 +1,38 @@
+name: Bug
+description: Something is wrong (wrong image, crash, build error, incorrect math).
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: What happens today. Be concrete (wrong colors, crash, compile error...).
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+      description: The correct behavior, and why it is the correct one.
+    validations:
+      required: true
+
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File, function or line(s) involved, if known.
+      placeholder: include/camera.h, camera::render (~L46)
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Scene, preset (debug/release), command or steps that show the problem.
+
+  - type: textarea
+    id: study
+    attributes:
+      label: To study
+      description: Concepts behind the problem worth understanding before fixing it (math, physics, C++, CUDA...).
